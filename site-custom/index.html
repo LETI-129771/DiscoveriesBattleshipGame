@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batalha Naval dos Descobrimentos · Grupo 8 Cambaleigner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e2a3b;
+  --sea:#1d5f7a;
+  --deep:#143f55;
+  --foam:#eef3f4;
+  --paper:#ffffff;
+  --line:#c9d8dd;
+  --text:#1b2b34;
+  --muted:#52666f;
+  --gal:#0e2a3b; --fra:#1d5f7a; --nau:#3d8aa3; --car:#7fb2c2; --bar:#b9a06a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:1.0625rem;line-height:1.65;color:var(--text);background:var(--foam)}
+a{color:var(--sea)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+header{background:var(--ink);color:#fff}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center;padding:3.5rem 0}
+.hero p.kicker{margin:0 0 .5rem;color:#a9c7d3;font-style:italic}
+.hero h1{margin:0 0 1rem;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;font-weight:700}
+.hero p{margin:0 0 1.25rem;color:#d3e3e9;max-width:34rem}
+.hero nav{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-block;padding:.55rem 1rem;border:1.5px solid #a9c7d3;color:#fff;text-decoration:none;border-radius:.3rem}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.main{background:var(--bar);border-color:var(--bar);color:var(--ink);font-weight:600}
+.btn.main:hover{background:#fff;border-color:#fff}
+.sea{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding:6px;background:#0a1f2c;border-radius:.4rem;max-width:26rem;width:100%;margin-left:auto;aspect-ratio:1}
+.sea i{display:block;background:#12384c;border-radius:2px}
+.sea i.g{background:var(--bar)}
+.sea i.f{background:#e3c887}
+.sea i.n{background:#9fc5d3}
+.sea i.c{background:#6aa6ba}
+.sea i.b{background:#d9e8ee}
+main{padding:1rem 0 3rem}
+section{margin-top:2.75rem}
+h2{margin:0 0 .75rem;font-size:1.7rem;line-height:1.2;color:var(--ink)}
+h3{margin:0 0 .4rem;font-size:1.2rem;color:var(--deep)}
+.scroll{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:.4rem}
+table{border-collapse:collapse;width:100%;min-width:34rem}
+th,td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--deep);color:#fff;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right}
+.ships{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.25rem}
+.ship{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sea);padding:.9rem 1rem;border-radius:.3rem}
+.ship p{margin:0}
+.ship .cells{display:flex;gap:3px;margin-bottom:.5rem}
+.ship .cells b{width:1.1rem;height:1.1rem;border-radius:2px;background:var(--sea)}
+.rules ol,.rules ul{padding-left:1.25rem}
+.rules li{margin:.3rem 0}
+.goal{margin-top:1.25rem;padding:1.1rem 1.25rem;background:var(--ink);color:#fff;border-radius:.4rem}
+.goal h3{color:#e3c887;margin-bottom:.25rem}
+.goal p{margin:0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;padding:0;list-style:none}
+.links a{display:block;padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:.3rem;text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--sea)}
+.links span{display:block;font-weight:400;color:var(--muted);font-size:.95rem}
+footer{background:var(--ink);color:#a9c7d3;padding:1.5rem 0;font-size:.95rem}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:2.25rem 0}
+  .sea{margin:0 auto;max-width:20rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Engenharia de Software · ISCTE-IUL</p>
+      <h1>Batalha Naval dos Descobrimentos</h1>
+      <p>Grupo 8, Cambaleigner. A Batalha Naval clássica, com galeões, fragatas, naus, caravelas e barcas em vez de porta-aviões e submarinos.</p>
+      <nav aria-label="Ligações principais">
+        <a class="btn main" href="apidocs/index.html">Documentação Javadoc</a>
+        <a class="btn" href="https://github.com/LETI-129771/DiscoveriesBattleshipGame">Código no GitHub</a>
+        <a class="btn" href="https://hub.docker.com/r/diniscandeias/battleship-game">Imagem Docker</a>
+      </nav>
+    </div>
+    <div class="sea" id="sea" role="img" aria-label="Grelha de 10 por 10 com a frota completa posicionada"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="membros">
+    <h2>Membros</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Curso</th><th class="num">Número</th><th>Nome</th></tr></thead>
+        <tbody>
+          <tr><td>Engenharia de Telecomunicações e Informática</td><td class="num">129771</td><td>Dinis Candeias</td></tr>
+          <tr><td>Engenharia de Telecomunicações e Informática</td><td class="num">129779</td><td>Bruno Quinteira</td></tr>
+          <tr><td>Engenharia de Telecomunicações e Informática</td><td class="num">129802</td><td>Tomás Faria</td></tr>
+          <tr><td>Engenharia de Telecomunicações e Informática</td><td class="num">129816</td><td>Tiago Baleizão</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="navios">
+    <h2>Tipos de navios</h2>
+    <p>Nesta versão, ambientada no tempo dos Descobrimentos, cada navio da Batalha Naval tradicional tem um equivalente histórico.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Batalha Naval</th><th>Descobrimentos</th><th>English</th><th class="num">Dimensão</th><th class="num">Nº de navios</th></tr></thead>
+        <tbody>
+          <tr><td>Porta-aviões</td><td>Galeão</td><td>Galleon</td><td class="num">5</td><td class="num">1</td></tr>
+          <tr><td>Navio de 4 canhões</td><td>Fragata</td><td>Frigate</td><td class="num">4</td><td class="num">1</td></tr>
+          <tr><td>Navio de 3 canhões</td><td>Nau</td><td>Carrack</td><td class="num">3</td><td class="num">2</td></tr>
+          <tr><td>Navio de 2 canhões</td><td>Caravela</td><td>Caravel</td><td class="num">2</td><td class="num">3</td></tr>
+          <tr><td>Submarino</td><td>Barca</td><td>Barge</td><td class="num">1</td><td class="num">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ships">
+      <article class="ship"><div class="cells" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><h3>Galeão</h3><p>Corresponde ao porta-aviões e ocupa 5 posições na grelha.</p></article>
+      <article class="ship"><div class="cells" aria-hidden="true"><b></b><b></b><b></b><b></b></div><h3>Fragata</h3><p>Corresponde ao navio de 4 canhões e ocupa 4 posições na grelha.</p></article>
+      <article class="ship"><div class="cells" aria-hidden="true"><b></b><b></b><b></b></div><h3>Nau</h3><p>Corresponde ao navio de 3 canhões. Cada jogador tem 2 naus, de 3 posições cada.</p></article>
+      <article class="ship"><div class="cells" aria-hidden="true"><b></b><b></b></div><h3>Caravela</h3><p>Corresponde ao navio de 2 canhões. Cada jogador tem 3 caravelas, de 2 posições cada.</p></article>
+      <article class="ship"><div class="cells" aria-hidden="true"><b></b></div><h3>Barca</h3><p>Corresponde ao submarino. Cada jogador tem 4 barcas, de 1 posição cada.</p></article>
+    </div>
+  </section>
+
+  <section id="regras" class="rules">
+    <h2>Regras do jogo</h2>
+    <p>Cada jogador começa por construir duas grelhas quadriculadas de 10 × 10: uma representa o seu próprio mar e outra o mar do adversário.</p>
+    <h3>Posicionar a frota</h3>
+    <p>Cada jogador coloca os navios na sua grelha, na horizontal ou na vertical. Os navios:</p>
+    <ul>
+      <li>são posicionados sem que o adversário os veja;</li>
+      <li>não podem tocar-se entre si;</li>
+      <li>podem estar encostados à borda da grelha;</li>
+      <li>respeitam as dimensões e as quantidades de cada tipo de navio.</li>
+    </ul>
+    <h3>Jogar</h3>
+    <p>Depois de posicionados os navios, os jogadores jogam alternadamente. Em cada turno, o jogador dispara três tiros sobre a frota adversária, indicando a linha e a coluna de cada um. O adversário responde aos três tiros:</p>
+    <ul>
+      <li>se algum tiro acertou num navio;</li>
+      <li>o tipo de navio atingido;</li>
+      <li>quais dos tiros caíram na água;</li>
+      <li>quais os navios que foram afundados.</li>
+    </ul>
+    <p>Cada jogador regista na grelha do adversário o resultado dos seus tiros e os navios que já afundou.</p>
+    <div class="goal">
+      <h3>Objetivo</h3>
+      <p>Ganha o primeiro jogador que atingir todos os navios da frota adversária.</p>
+    </div>
+  </section>
+
+  <section id="projeto">
+    <h2>Sobre o projeto</h2>
+    <ul class="links">
+      <li><a href="apidocs/index.html">Javadoc<span>Documentação da API gerada a partir do código.</span></a></li>
+      <li><a href="project-info.html">Relatórios do Maven<span>Dependências, plugins e resumo do projeto.</span></a></li>
+      <li><a href="https://github.com/LETI-129771/DiscoveriesBattleshipGame">Repositório<span>Código-fonte e workflows no GitHub.</span></a></li>
+      <li><a href="https://hub.docker.com/r/diniscandeias/battleship-game">Docker Hub<span>Imagem pronta a executar com <code>docker run -it</code>.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Engenharia de Software · ISCTE-IUL · Grupo 8, Cambaleigner</div>
+</footer>
+
+<script>
+(function () {
+  var sea = document.getElementById('sea');
+  if (!sea) return;
+  var cls = {};
+  function put(c, cells) { cells.forEach(function (p) { cls[p[0] * 10 + p[1]] = c; }); }
+  put('g', [[1,0],[1,1],[1,2],[1,3],[1,4]]);
+  put('f', [[0,7],[1,7],[2,7],[3,7]]);
+  put('n', [[4,0],[4,1],[4,2],[5,9],[6,9],[7,9]]);
+  put('c', [[8,0],[8,1],[8,3],[8,4],[6,4],[6,5]]);
+  put('b', [[3,5],[5,7],[9,7],[9,9]]);
+  var html = '';
+  for (var i = 0; i < 100; i++) html += '<i' + (cls[i] ? ' class="' + cls[i] + '"' : '') + '></i>';
+  sea.innerHTML = html;
+})();
+</script>
+</body>
+</html>

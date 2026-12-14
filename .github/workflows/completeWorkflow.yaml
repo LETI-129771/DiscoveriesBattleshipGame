@@ -1,0 +1,72 @@
+name: Pipeline completa
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Verificar dependências
+        run: mvn -B dependency:resolve
+
+      - name: Compilar
+        run: mvn -B clean compile
+
+      - name: Testes unitários
+        run: mvn -B test
+
+      - name: Análise SonarQube Cloud e Quality Gate
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=leti-129771
+          -Dsonar.projectKey=LETI-129771_DiscoveriesBattleshipGame
+          -Dsonar.qualitygate.wait=true
+
+      - name: Login no Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Construir a imagem Docker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game:latest
+
+      - name: Publicar a imagem no Docker Hub
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game:latest
+
+      - name: Gerar documentação (site e javadoc)
+        run: |
+          mvn -B site
+          cp site-custom/index.html docs/index.html
+
+      - name: Atualizar o GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Atualiza documentação [skip ci]"
+          git push
