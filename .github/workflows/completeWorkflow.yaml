@@ -52,7 +52,12 @@ jobs:
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
         run: docker build -t "$DOCKERHUB_USERNAME/battleship-game:latest" .
-
+      - name: Testar execução da imagem Docker
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          set -euo pipefail
+          printf 'desisto\n' | docker run --rm -i "$DOCKERHUB_USERNAME/battleship-game:latest"
       - name: Publicar a imagem no Docker Hub
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
